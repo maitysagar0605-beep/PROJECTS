@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>something for you, Usashi 🤍</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts with immediate system cursive/serif fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Dancing+Script:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #040712;
+      --bg-bottom: #0b132b;
+      --paper-cream: #fffdf8;
+      --paper-edge: #e4d8c3;
+      --gold-accent: rgba(180, 138, 68, 0.55);
+      --wax-blue: #6a96cf;
+      --wax-blue-deep: #3f669b;
+      --wax-blue-highlight: #a7cbf7;
+      --ink-charcoal: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse at 78% 72%, rgba(168, 85, 247, 0.12) 0%, transparent 52%),
+        radial-gradient(circle at 50% 35%, #0e1838 0%, #070c1f 58%, #040712 100%);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    }
+
+    .font-handwritten {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-cursive-title {
+      font-family: 'Dancing Script', 'Brush Script MT', cursive;
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #cosmic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      touch-action: none;
+    }
+
+    .stage-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: scale(0.96) translateY(8px);
+    }
+
+    .celestial-glass-card {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.56) 0%, rgba(9, 14, 30, 0.72) 100%);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      border-radius: 28px;
+      padding: 2.25rem 1.75rem;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        0 0 50px rgba(125, 211, 252, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    /* 3D Tactile Linen Envelope Styling */
+    .envelope-wrapper {
+      perspective: 1400px;
+      cursor: pointer;
+    }
+
+    .envelope-card {
+      position: relative;
+      width: min(86vw, 360px);
+      height: min(56vw, 232px);
+      background:
+        repeating-linear-gradient(0deg, rgba(160, 140, 110, 0.035) 0px, rgba(160, 140, 110, 0.035) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(160, 140, 110, 0.035) 0px, rgba(160, 140, 110, 0.035) 1px, transparent 1px, transparent 4px),
+        linear-gradient(155deg, #fcf8f0 0%, #efe4d0 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow:
+        0 30px 65px rgba(0, 0, 0, 0.72),
+        0 0 55px rgba(135, 179, 238, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 12px rgba(120, 98, 70, 0.14);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
+    }
+
+    .envelope-wrapper:hover .envelope-card {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 36px 75px rgba(0, 0, 0, 0.78),
+        0 0 65px rgba(147, 197, 253, 0.32),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(32deg, rgba(206, 192, 168, 0.58) 49.5%, transparent 50.5%),
+        linear-gradient(328deg, rgba(206, 192, 168, 0.58) 49.5%, transparent 50.5%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #f5ecdc 0%, #e7dac3 100%);
+      clip-path: polygon(0 100%, 50% 18%, 100% 100%);
+      box-shadow: 0 -6px 16px rgba(60, 48, 30, 0.12);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, #fdfaf4 0%, #eadec8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 94%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.34, 1.35, 0.64, 1);
+      z-index: 4;
+      filter: drop-shadow(0 8px 14px rgba(30, 24, 15, 0.22));
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      width: 70px;
+      height: 70px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 28% 25%, rgba(255, 255, 255, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 34% 30%, var(--wax-blue-highlight) 0%, var(--wax-blue) 48%, var(--wax-blue-deep) 100%);
+      box-shadow:
+        0 10px 22px rgba(12, 22, 46, 0.48),
+        0 0 18px rgba(125, 211, 252, 0.32),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(24, 42, 76, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(253, 230, 138, 0.55);
+      box-shadow: inset 0 1px 3px rgba(24, 42, 74, 0.5);
+    }
+
+    .wax-seal-cracked {
+      transform: translate(-50%, -50%) scale(1.28) rotate(14deg);
+      opacity: 0;
+    }
+
+    .postmark-stamp {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px dashed rgba(138, 114, 78, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: rgba(115, 94, 64, 0.62);
+      transform: rotate(-14deg);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* High-Contrast Readable Parchment Stationery Sheet */
+    .stationery-sheet {
+      width: min(92vw, 460px);
+      max-height: 82vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.96), transparent 60%),
+        linear-gradient(170deg, #fffdf9 0%, #f8f1e3 100%);
+      color: #0f172a !important;
+      border-radius: 20px;
+      border: 1.5px solid var(--gold-accent);
+      padding: 1.85rem 1.65rem;
+      box-shadow:
+        0 32px 75px rgba(0, 0, 0, 0.82),
+        0 0 55px rgba(147, 197, 253, 0.25),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 50;
+      animation: sheetRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .stationery-sheet::-webkit-scrollbar {
+      width: 5px;
+    }
+    .stationery-sheet::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .stationery-sheet::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+
+    @keyframes sheetRise {
+      from {
+        opacity: 0;
+        transform: translateY(34px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Crisp, High-Contrast Ink */
+    #letter-body {
+      color: #0f172a !important;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .letter-line {
+      color: #0f172a !important;
+      opacity: 1 !important;
+      transform: translateY(0);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .letter-line.animate-prep {
+      opacity: 0.35 !important;
+      transform: translateY(6px);
+    }
+
+    .letter-line.visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    .btn-celestial {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e0f2fe 0%, #93c5fd 48%, #7dd3fc 100%);
+      color: #061024;
+      font-weight: 600;
+      border-radius: 9999px;
+      box-shadow:
+        0 10px 28px rgba(125, 211, 252, 0.4),
+        0 0 18px rgba(186, 230, 253, 0.25),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-celestial::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: rotate(25deg);
+      animation: buttonShimmer 3.8s infinite;
+      pointer-events: none;
+    }
+
+    @keyframes buttonShimmer {
+      0% { left: -60%; }
+      35%, 100% { left: 130%; }
+    }
+
+    .btn-celestial:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 36px rgba(125, 211, 252, 0.58);
+    }
+
+    .btn-celestial:active {
+      transform: scale(0.96);
+    }
+
+    .btn-glass {
+      background: rgba(15, 23, 42, 0.66);
+      color: #e2e8f0;
+      border: 1px solid rgba(186, 230, 253, 0.32);
+      border-radius: 9999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-glass:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(186, 230, 253, 0.65);
+      color: #ffffff;
+    }
+
+    .btn-glass:active {
+      transform: scale(0.96);
+    }
+
+    .glow-text {
+      text-shadow:
+        0 0 24px rgba(186, 230, 253, 0.75),
+        0 0 45px rgba(56, 189, 248, 0.45),
+        0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Starfield Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Main Interactive Cosmic Galaxy & Usashi Name Constellation Canvas -->
+  <canvas id="cosmic-canvas" class="hidden"></canvas>
+
+  <!-- Floating Top-Right Controls -->
+  <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button id="audio-toggle-btn" class="btn-glass px-3.5 py-2 text-xs font-medium flex items-center gap-1.5 shadow-lg" title="Toggle soft melody">
+      <span id="audio-icon">🎵</span>
+      <span id="audio-label">Play Music</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900/90 border border-sky-300/35 text-sky-100 text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
+    Copied to clipboard 💙
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 1: STARRY NIGHT INTRO                                           -->
+  <!-- ===================================================================== -->
+  <section id="stage-intro" class="stage-layer text-center">
+    <div class="celestial-glass-card max-w-md mx-auto flex flex-col items-center">
+      <div class="text-sky-200/85 text-xs tracking-[0.26em] uppercase mb-3 font-medium">
+        a quiet little note under the stars
+      </div>
+      <h1 class="font-serif-elegant text-3xl sm:text-5xl text-white font-medium tracking-wide glow-text mb-3 leading-snug">
+        something for you, <span class="italic text-sky-200">Usashi</span> 🤍
+      </h1>
+      <p class="text-slate-300/90 text-sm sm:text-base max-w-xs mb-8 font-light leading-relaxed">
+        Made with every bit of my heart, hoping to bring back your smile.
+      </p>
+      <button id="intro-open-btn" class="btn-celestial px-9 py-3.5 text-sm sm:text-base tracking-wide">
+        Open ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 2: 3D CREAM WAX-SEALED ENVELOPE                                 -->
+  <!-- ===================================================================== -->
+  <section id="stage-envelope" class="stage-layer stage-hidden">
+    <div class="flex flex-col items-center">
+      <div id="envelope-trigger" class="envelope-wrapper animate-float-slow" role="button" tabindex="0" aria-label="Open envelope for Usashi">
+        <div id="envelope-card" class="envelope-card">
+          <div class="envelope-pocket"></div>
+          <div class="envelope-flap"></div>
+
+          <div id="wax-seal" class="wax-seal">
+            <span class="font-serif-elegant text-white text-2xl font-semibold tracking-wider drop-shadow">U</span>
+          </div>
+
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 text-center pointer-events-none">
+            <span class="font-cursive-title text-2xl text-slate-700 tracking-wide">Usashi</span>
+          </div>
+
+          <div class="postmark-stamp">
+            FOR YOU<br/>🤍
+          </div>
+        </div>
+      </div>
+
+      <p id="envelope-hint" class="mt-7 font-serif-elegant italic text-lg text-sky-100/90 tracking-wide animate-pulse">
+        tap the wax seal to open me
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 3: READABLE APOLOGY LETTER ON TEXTURED STATIONERY               -->
+  <!-- ===================================================================== -->
+  <section id="stage-letter" class="stage-layer stage-hidden">
+    <div class="stationery-sheet">
+      <div class="flex items-center justify-between border-b border-amber-900/20 pb-3 mb-4">
+        <span class="font-cursive-title text-3xl text-slate-900 font-bold">Dear Usashi 💙</span>
+        <span class="text-[11px] uppercase tracking-widest text-amber-950/70 font-semibold">from the heart</span>
+      </div>
+
+      <div id="letter-body" class="font-handwritten text-[19px] sm:text-[21px] leading-[1.68] text-slate-900 space-y-4">
+        <p class="letter-line">
+          I'm really sorry for hurting you, Usashi. Looking back, I hate knowing that I was the reason your smile faded even for a moment.
+          Knowningly or unknowingly, I let my words and actions fall short of the love and respect you deserve, and I regret that deeply.
+        </p>
+        <p class="letter-line">
+          You have this warm, effortless magic about you — the way your eyes light up when you laugh, and how you make ordinary days feel gentle and bright.
+        </p>
+        <p class="letter-line">
+          I'm not perfect, and I mess up sometimes, but my care for you is the truest thing I know. I promise to listen better, understand deeper, and never take your heart for granted. One thing my heart wants more than anything is to see your smile again.
+          One Chance that all i need is to make things right, and I promise to never let you down again.
+        </p>
+        <p class="letter-line pt-2 text-right font-bold text-slate-950 text-xl">
+          Always yours, with all my heart 💙
+        </p>
+      </div>
+
+      <div class="mt-7 flex flex-col items-center">
+        <button id="forgive-btn" class="btn-celestial w-full py-3.5 px-6 text-sm sm:text-base shadow-lg">
+          Tap if you forgive me 💙
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- STAGE 4 & 5 OVERLAY CONTROLS (GALAXY + USASHI STARLIGHT NAME)         -->
+  <!-- ===================================================================== -->
+  <section id="stage-cosmic-ui" class="fixed inset-0 z-30 pointer-events-none flex flex-col justify-between p-5 sm:p-8 hidden">
+    <!-- Top Header Caption -->
+    <div class="text-center mt-8 sm:mt-4">
+      <p id="cosmic-top-hint" class="font-serif-elegant italic text-base sm:text-lg text-sky-200/90 tracking-wide transition-opacity duration-500">
+        every star in this sky whispers your name...
+      </p>
+    </div>
+
+    <!-- Stage 4 Center/Bottom Controls: Spin & Reveal Galaxy -->
+    <div id="galaxy-controls" class="pointer-events-auto flex flex-col items-center text-center mb-6 transition-all duration-700">
+      <p class="font-serif-elegant italic text-lg text-sky-100 mb-3">
+        spin the galaxy to reveal whose name is written in the stars
+      </p>
+      <button id="reveal-portrait-btn" class="btn-celestial px-9 py-3.5 text-base font-semibold tracking-wide shadow-2xl">
+        Tap to Reveal ✨
+      </button>
+    </div>
+
+    <!-- Stage 5 Bottom Controls: Usashi Starlight Name Reveal & Replay -->
+    <div id="portrait-controls" class="hidden pointer-events-auto flex flex-col items-center text-center mb-4 transition-all duration-700 opacity-0">
+      <div class="px-6 py-3 rounded-2xl bg-slate-950/60 border border-sky-300/30 backdrop-blur-md mb-4 shadow-2xl">
+        <h2 class="font-cursive-title text-5xl sm:text-6xl text-white glow-text tracking-wide leading-tight">
+          You ✨
+        </h2>
+        <p class="font-serif-elegant italic text-lg sm:text-xl text-sky-200 mt-1">
+          the brightest star in my sky, forever 💙
+        </p>
+      </div>
+
+      <!-- Render Mode Pill Switcher -->
+      <div class="flex items-center gap-1 bg-slate-900/75 border border-sky-300/25 rounded-full p-1 mb-2.5 backdrop-blur-md">
+        <button id="mode-glow-btn" class="px-3.5 py-1 rounded-full text-xs font-medium bg-sky-300 text-slate-950 transition-all shadow">
+          Starlight Glow ✨
+        </button>
+        <button id="mode-waves-btn" class="px-3.5 py-1 rounded-full text-xs font-medium text-slate-300 hover:text-white transition-all">
+          Constellation Dots 🌌
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-300 mb-3">
+        drag or swipe sideways across her name to ripple the starlight
+      </p>
+
+      <!-- Action Buttons Row -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 w-full max-w-sm">
+        <button id="replay-btn" class="btn-glass px-5 py-2.5 text-xs sm:text-sm font-medium">
+          Replay ↺
+        </button>
+        <button id="share-btn" class="btn-celestial px-6 py-2.5 text-xs sm:text-sm font-semibold">
+          Share 💌
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      // =========================================================================
+      // 1. DOM ELEMENT REFERENCES & STATE
+      // =========================================================================
+      const ambientCanvas = document.getElementById('ambient-canvas');
+      const cosmicCanvas = document.getElementById('cosmic-canvas');
+      const toastBanner = document.getElementById('toast-banner');
+
+      const audioToggleBtn = document.getElementById('audio-toggle-btn');
+      const audioIcon = document.getElementById('audio-icon');
+      const audioLabel = document.getElementById('audio-label');
+
+      const stageIntro = document.getElementById('stage-intro');
+      const introOpenBtn = document.getElementById('intro-open-btn');
+
+      const stageEnvelope = document.getElementById('stage-envelope');
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const envelopeCard = document.getElementById('envelope-card');
+      const waxSeal = document.getElementById('wax-seal');
+      const envelopeHint = document.getElementById('envelope-hint');
+
+      const stageLetter = document.getElementById('stage-letter');
+      const forgiveBtn = document.getElementById('forgive-btn');
+
+      const stageCosmicUI = document.getElementById('stage-cosmic-ui');
+      const cosmicTopHint = document.getElementById('cosmic-top-hint');
+      const galaxyControls = document.getElementById('galaxy-controls');
+      const revealPortraitBtn = document.getElementById('reveal-portrait-btn');
+      const portraitControls = document.getElementById('portrait-controls');
+
+      const modeGlowBtn = document.getElementById('mode-glow-btn');
+      const modeWavesBtn = document.getElementById('mode-waves-btn');
+      const replayBtn = document.getElementById('replay-btn');
+      const shareBtn = document.getElementById('share-btn');
+
+      let currentStage = 'intro';
+      let envelopeOpened = false;
+      let letterTimers = [];
+
+      function showToast(message) {
+        toastBanner.textContent = message;
+        toastBanner.style.opacity = '1';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          toastBanner.style.opacity = '0';
+        }, 2600);
+      }
+
+      // =========================================================================
+      // 2. SOFT WEB AUDIO MUSIC BOX GENERATOR
+      // =========================================================================
+      const MusicBox = (function () {
+        let audioCtx = null;
+        let playing = false;
+        let noteTimer = null;
+        let step = 0;
+        const notes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 783.99];
+
+        function playTone(freq) {
+          if (!audioCtx) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+          gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.8);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 1.85);
+        }
+
+        function start() {
+          if (playing) return;
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          playing = true;
+          audioIcon.textContent = '🎶';
+          audioLabel.textContent = 'Mute';
+
+          playTone(notes[step % notes.length]);
+          step++;
+          noteTimer = setInterval(() => {
+            playTone(notes[step % notes.length]);
+            step++;
+          }, 950);
+        }
+
+        function stop() {
+          playing = false;
+          clearInterval(noteTimer);
+          audioIcon.textContent = '🎵';
+          audioLabel.textContent = 'Play Music';
+        }
+
+        function toggle() {
+          if (playing) stop();
+          else start();
+        }
+
+        return {
+          start,
+          stop,
+          toggle,
+          isPlaying: () => playing
+        };
+      })();
+
+      audioToggleBtn.addEventListener('click', () => MusicBox.toggle());
+
+      // =========================================================================
+      // 3. AMBIENT TWINKLING NIGHT SKY CANVAS
+      // =========================================================================
+      const AmbientSky = (function () {
+        const ctx = ambientCanvas.getContext('2d');
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        let stars = [];
+        let shootingStars = [];
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(window.innerWidth, 300);
+          h = Math.max(window.innerHeight, 300);
+          ambientCanvas.width = Math.floor(w * dpr);
+          ambientCanvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(200, Math.floor((w * h) / 5000));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: Math.random() * 1.6 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.0015 + Math.random() * 0.0028,
+            tint: Math.random() > 0.78 ? '186, 230, 253' : '241, 245, 249'
+          }));
+        }
+
+        function spawnShootingStar() {
+          if (shootingStars.length < 2 && Math.random() < 0.012) {
+            shootingStars.push({
+              x: Math.random() * w * 0.85,
+              y: Math.random() * h * 0.38,
+              vx: 5.5 + Math.random() * 4,
+              vy: 2.8 + Math.random() * 2.2,
+              alpha: 0.9
+            });
+          }
+        }
+
+        function render(now) {
+          ctx.clearRect(0, 0, w, h);
+
+          const grad = ctx.createRadialGradient(w * 0.5, h * 0.36, 10, w * 0.5, h * 0.36, Math.max(w, h) * 0.68);
+          grad.addColorStop(0, 'rgba(37, 72, 145, 0.28)');
+          grad.addColorStop(0.55, 'rgba(15, 25, 62, 0.14)');
+          grad.addColorStop(1, 'rgba(4, 7, 18, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, w, h);
+
+          for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            const alpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(now * s.speed + s.phase));
+            ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          spawnShootingStar();
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const st = shootingStars[i];
+            st.x += st.vx;
+            st.y += st.vy;
+            st.alpha -= 0.018;
+            if (st.alpha <= 0) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+            const tailGrad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 10, st.y - st.vy * 10);
+            tailGrad.addColorStop(0, `rgba(224, 242, 254, ${st.alpha})`);
+            tailGrad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+            ctx.strokeStyle = tailGrad;
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(st.x, st.y);
+            ctx.lineTo(st.x - st.vx * 10, st.y - st.vy * 10);
+            ctx.stroke();
+          }
+
+          requestAnimationFrame(render);
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+        requestAnimationFrame(render);
+
+        return { resize };
+      })();
+
+      // =========================================================================
+      // 4. COSMIC GALAXY -> "USASHI" STARLIGHT CONSTELLATION ENGINE
+      // =========================================================================
+      const CosmicEngine = (function () {
+        const ctx = cosmicCanvas.getContext('2d');
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        let animFrame = null;
+
+        let mode = 'galaxy';
+        let renderStyle = 'glow';
+        let galaxyAngle = 0;
+        let morphProgress = 0;
+        let swipeWaveOffset = 0;
+        let swipeWaveVelocity = 0;
+
+        let hearts = [];
+        let particles = [];
+        let nameTargets = [];
+        let nameBox = { x: 0, y: 0, w: 320, h: 160 };
+
+        function setRenderStyle(style) {
+          renderStyle = style;
+          if (style === 'glow') {
+            modeGlowBtn.className = 'px-3.5 py-1 rounded-full text-xs font-medium bg-sky-300 text-slate-950 transition-all shadow';
+            modeWavesBtn.className = 'px-3.5 py-1 rounded-full text-xs font-medium text-slate-300 hover:text-white transition-all';
+          } else {
+            modeWavesBtn.className = 'px-3.5 py-1 rounded-full text-xs font-medium bg-sky-300 text-slate-950 transition-all shadow';
+            modeGlowBtn.className = 'px-3.5 py-1 rounded-full text-xs font-medium text-slate-300 hover:text-white transition-all';
+          }
+        }
+
+        function updateDimensions() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = Math.max(window.innerWidth, 300);
+          h = Math.max(window.innerHeight, 300);
+          cosmicCanvas.width = Math.floor(w * dpr);
+          cosmicCanvas.height = Math.floor(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        /**
+         * Renders "Usashi" on an offscreen canvas and samples every illuminated pixel
+         * so the spinning galaxy stars morph directly into her name in the sky!
+         */
+        function buildNameConstellation() {
+          if (!w || !h) updateDimensions();
+
+          const boxW = Math.min(w * 0.9, 540);
+          const boxH = Math.min(h * 0.34, 220);
+          const startX = (w - boxW) * 0.5;
+          const startY = Math.max(68, h * 0.16);
+          nameBox = { x: startX, y: startY, w: boxW, h: boxH };
+
+          const off = document.createElement('canvas');
+          off.width = Math.round(boxW);
+          off.height = Math.round(boxH);
+          const octx = off.getContext('2d');
+
+          octx.clearRect(0, 0, off.width, off.height);
+          octx.fillStyle = '#ffffff';
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+
+          // Responsive bold cursive typography for "Usashi"
+          const fontSize = Math.min(Math.floor(boxW * 0.29), 126);
+          octx.font = `700 ${fontSize}px 'Dancing Script', 'Brush Script MT', Georgia, cursive`;
+          octx.fillText('Usashi', off.width * 0.5, off.height * 0.44);
+
+          // Decorative starlight flourish underline beneath her name
+          octx.strokeStyle = '#ffffff';
+          octx.lineWidth = Math.max(3, Math.round(fontSize * 0.032));
+          octx.lineCap = 'round';
+          octx.beginPath();
+          const lineY = off.height * 0.74;
+          const halfSpan = off.width * 0.28;
+          octx.moveTo(off.width * 0.5 - halfSpan, lineY);
+          octx.quadraticCurveTo(off.width * 0.5, lineY + 12, off.width * 0.5 + halfSpan, lineY);
+          octx.stroke();
+
+          const imgData = octx.getImageData(0, 0, off.width, off.height).data;
+          nameTargets = [];
+
+          const step = w < 420 ? 3 : 4;
+          for (let y = 0; y < off.height; y += step) {
+            for (let x = 0; x < off.width; x += step) {
+              const alpha = imgData[(y * off.width + x) * 4 + 3];
+              if (alpha > 90) {
+                nameTargets.push({
+                  tx: startX + x,
+                  ty: startY + y,
+                  rowNorm: y / off.height,
+                  brightness: Math.min(1, alpha / 255),
+                  tint: Math.random() > 0.25 ? 'rgba(224, 242, 254,' : 'rgba(253, 230, 138,'
+                });
+              }
+            }
+          }
+
+          assignTargets();
+        }
+
+        function initParticlesAndHearts() {
+          updateDimensions();
+          buildNameConstellation();
+
+          const totalCount = Math.max(2800, nameTargets.length + 500);
+          const cx = w * 0.5;
+          const cy = h * 0.34;
+          const maxR = Math.min(w * 0.42, 185);
+
+          particles = [];
+          for (let i = 0; i < totalCount; i++) {
+            const arm = i % 3;
+            const distNorm = Math.pow(Math.random(), 0.72);
+            const radius = distNorm * maxR;
+            const spiralTwist = distNorm * 4.5 + (arm * Math.PI * 2) / 3;
+            const scatter = (Math.random() - 0.5) * (0.52 + (1 - distNorm) * 0.58);
+            const baseAngle = spiralTwist + scatter;
+
+            const t = nameTargets.length
+              ? nameTargets[i % nameTargets.length]
+              : { tx: cx, ty: cy, rowNorm: 0.5, brightness: 0.8, tint: 'rgba(224, 242, 254,' };
+
+            particles.push({
+              radius,
+              baseAngle,
+              tx: t.tx,
+              ty: t.ty,
+              rowNorm: t.rowNorm,
+              brightness: t.brightness,
+              tint: t.tint,
+              size: Math.random() * 1.9 + 1.1,
+              phase: Math.random() * Math.PI * 2,
+              isExtra: i >= nameTargets.length
+            });
+          }
+
+          const colors = ['#fce7f3', '#bae6fd', '#fef3c7', '#e9d5ff', '#dbeafe'];
+          hearts = Array.from({ length: 32 }, () => ({
+            x: w * 0.16 + Math.random() * w * 0.68,
+            y: h * 0.35 + Math.random() * h * 0.45,
+            size: 9 + Math.random() * 11,
+            vy: -(1.1 + Math.random() * 1.7),
+            vx: (Math.random() - 0.5) * 0.9,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.95,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          }));
+        }
+
+        function assignTargets() {
+          if (!particles.length || !nameTargets.length) return;
+          for (let i = 0; i < particles.length; i++) {
+            const t = nameTargets[i % nameTargets.length];
+            particles[i].tx = t.tx;
+            particles[i].ty = t.ty;
+            particles[i].rowNorm = t.rowNorm;
+            particles[i].brightness = t.brightness;
+            particles[i].tint = t.tint;
+            particles[i].isExtra = i >= nameTargets.length;
+          }
+        }
+
+        function drawHeart(x, y, size, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.globalAlpha = Math.max(0, alpha);
+          ctx.fillStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          const s = size * 0.5;
+          ctx.moveTo(0, s * 0.45);
+          ctx.bezierCurveTo(-s, -s * 0.35, -s * 0.5, -s * 1.15, 0, -s * 0.45);
+          ctx.bezierCurveTo(s * 0.5, -s * 1.15, s, -s * 0.35, 0, s * 0.45);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function render(now) {
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.34;
+
+          const spinSpeed = mode === 'morphing' ? 0.028 : 0.0065;
+          galaxyAngle += spinSpeed + swipeWaveVelocity * 0.0025;
+          swipeWaveOffset += swipeWaveVelocity;
+          swipeWaveVelocity *= 0.92;
+          swipeWaveOffset *= 0.95;
+
+          if (mode === 'morphing' || mode === 'portrait') {
+            morphProgress = Math.min(1, morphProgress + 0.014);
+            if (morphProgress >= 1 && mode === 'morphing') {
+              mode = 'portrait';
+            }
+          } else {
+            morphProgress = Math.max(0, morphProgress - 0.02);
+          }
+
+          const ease = morphProgress * morphProgress * (3 - 2 * morphProgress);
+
+          // 1. Draw Rising Pastel Hearts
+          for (let i = hearts.length - 1; i >= 0; i--) {
+            const ht = hearts[i];
+            ht.y += ht.vy;
+            ht.x += ht.vx + Math.sin(now * 0.003 + ht.phase) * 0.45;
+            ht.alpha -= 0.0055;
+            if (ht.alpha > 0) {
+              drawHeart(ht.x, ht.y, ht.size, ht.color, ht.alpha);
+            } else {
+              ht.x = w * 0.16 + Math.random() * w * 0.68;
+              ht.y = h * 0.72 + Math.random() * h * 0.25;
+              ht.alpha = 0.85 + Math.random() * 0.15;
+            }
+          }
+
+          // 2. Soft Celestial Halo Behind "Usashi" When Formed
+          if (ease > 0.35) {
+            const fadeFactor = Math.max(0, (ease - 0.35) / 0.65);
+            const nCenterX = nameBox.x + nameBox.w * 0.5 + swipeWaveOffset * 0.25;
+            const nCenterY = nameBox.y + nameBox.h * 0.48;
+            const haloRadius = Math.max(nameBox.w * 0.52, 160);
+
+            const haloGrad = ctx.createRadialGradient(nCenterX, nCenterY, 12, nCenterX, nCenterY, haloRadius);
+            haloGrad.addColorStop(0, `rgba(125, 211, 252, ${(0.28 * fadeFactor).toFixed(3)})`);
+            haloGrad.addColorStop(0.6, `rgba(56, 189, 248, ${(0.09 * fadeFactor).toFixed(3)})`);
+            haloGrad.addColorStop(1, 'rgba(5, 8, 20, 0)');
+            ctx.fillStyle = haloGrad;
+            ctx.beginPath();
+            ctx.arc(nCenterX, nCenterY, haloRadius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 3. Draw Spiral Galaxy Particles Morphing Into "Usashi"
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const angle = p.baseAngle + galaxyAngle * (1 + (1 - p.radius / 210) * 0.85);
+            const gx = cx + Math.cos(angle) * p.radius;
+            const gy = cy + Math.sin(angle) * p.radius * 0.45;
+
+            const waveRipple = Math.sin(p.rowNorm * Math.PI * 5 + now * 0.004) * swipeWaveOffset * ease;
+            const tx = p.tx + waveRipple;
+            const ty = p.ty;
+
+            const x = gx + (tx - gx) * ease;
+            const y = gy + (ty - gy) * ease;
+            const twinkle = 0.82 + 0.18 * Math.sin(now * 0.005 + p.phase);
+
+            if (!p.isExtra) {
+              const alpha = Math.min(1, (0.45 + 0.55 * ease) * p.brightness * twinkle);
+              ctx.fillStyle = `${p.tint} ${alpha.toFixed(3)})`;
+              const dotSize = p.size * (renderStyle === 'glow' ? 1.25 : 0.95);
+              ctx.beginPath();
+              ctx.arc(x, y, dotSize, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              const alpha = (1 - ease * 0.78) * 0.55 * twinkle;
+              ctx.fillStyle = `rgba(240, 248, 255, ${alpha.toFixed(3)})`;
+              ctx.fillRect(x, y, p.size, p.size);
+            }
+          }
+
+          animFrame = requestAnimationFrame(render);
+        }
+
+        let dragging = false;
+        let lastPointerX = 0;
+
+        cosmicCanvas.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          lastPointerX = e.clientX;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastPointerX;
+          lastPointerX = e.clientX;
+          swipeWaveVelocity += dx * 0.35;
+        });
+
+        window.addEventListener('pointerup', () => {
+          dragging = false;
+        });
+
+        window.addEventListener('resize', () => {
+          if (!cosmicCanvas.classList.contains('hidden')) {
+            updateDimensions();
+            buildNameConstellation();
+          }
+        });
+
+        function startGalaxy() {
+          cosmicCanvas.classList.remove('hidden');
+          stageCosmicUI.classList.remove('hidden');
+
+          mode = 'galaxy';
+          morphProgress = 0;
+          swipeWaveOffset = 0;
+          swipeWaveVelocity = 0;
+
+          cosmicTopHint.textContent = 'every star in this sky whispers your name...';
+          galaxyControls.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+          portraitControls.classList.add('hidden', 'opacity-0');
+
+          initParticlesAndHearts();
+          if (animFrame) cancelAnimationFrame(animFrame);
+          animFrame = requestAnimationFrame(render);
+        }
+
+        function revealUsashiName() {
+          mode = 'morphing';
+          swipeWaveVelocity = 22;
+
+          cosmicTopHint.textContent = 'written across the stars, forever ✨';
+          galaxyControls.classList.add('opacity-0', 'pointer-events-none');
+
+          setTimeout(() => {
+            galaxyControls.classList.add('hidden');
+            portraitControls.classList.remove('hidden');
+            requestAnimationFrame(() => {
+              portraitControls.classList.remove('opacity-0');
+            });
+          }, 650);
+        }
+
+        function stop() {
+          if (animFrame) cancelAnimationFrame(animFrame);
+          cosmicCanvas.classList.add('hidden');
+          stageCosmicUI.classList.add('hidden');
+        }
+
+        return {
+          startGalaxy,
+          revealUsashiName,
+          setRenderStyle,
+          stop
+        };
+      })();
+
+      // =========================================================================
+      // 5. STAGE NAVIGATION & INTERACTIONS
+      // =========================================================================
+      function switchStage(target) {
+        currentStage = target;
+        [stageIntro, stageEnvelope, stageLetter].forEach((el) => {
+          el.classList.add('stage-hidden');
+        });
+
+        if (target === 'intro') {
+          CosmicEngine.stop();
+          stageIntro.classList.remove('stage-hidden');
+        } else if (target === 'envelope') {
+          CosmicEngine.stop();
+          envelopeOpened = false;
+          envelopeCard.classList.remove('envelope-open');
+          waxSeal.classList.remove('wax-seal-cracked');
+          envelopeHint.textContent = 'tap the wax seal to open me';
+          stageEnvelope.classList.remove('stage-hidden');
+        } else if (target === 'letter') {
+          stageLetter.classList.remove('stage-hidden');
+          revealLetterLines();
+        } else if (target === 'galaxy') {
+          CosmicEngine.startGalaxy();
+        }
+      }
+
+      function revealLetterLines() {
+        letterTimers.forEach(clearTimeout);
+        letterTimers = [];
+        const lines = document.querySelectorAll('#letter-body .letter-line');
+        lines.forEach((line) => {
+          line.classList.remove('visible');
+          line.classList.add('animate-prep');
+        });
+
+        lines.forEach((line, index) => {
+          const t = setTimeout(() => {
+            line.classList.remove('animate-prep');
+            line.classList.add('visible');
+          }, 120 + index * 320);
+          letterTimers.push(t);
+        });
+      }
+
+      // Stage 1 -> Stage 2
+      introOpenBtn.addEventListener('click', () => {
+        if (!MusicBox.isPlaying()) {
+          MusicBox.start();
+        }
+        switchStage('envelope');
+      });
+
+      // Stage 2 -> Stage 3
+      function openEnvelope() {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        waxSeal.classList.add('wax-seal-cracked');
+        envelopeHint.textContent = 'opening...';
+
+        setTimeout(() => {
+          envelopeCard.classList.add('envelope-open');
+        }, 220);
+
+        setTimeout(() => {
+          switchStage('letter');
+        }, 980);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      // Stage 3 -> Stage 4
+      forgiveBtn.addEventListener('click', () => {
+        switchStage('galaxy');
+      });
+
+      // Stage 4 -> Stage 5 (Spin Galaxy & Form "Usashi" in Stars)
+      revealPortraitBtn.addEventListener('click', () => {
+        CosmicEngine.revealUsashiName();
+      });
+
+      modeGlowBtn.addEventListener('click', () => CosmicEngine.setRenderStyle('glow'));
+      modeWavesBtn.addEventListener('click', () => CosmicEngine.setRenderStyle('waves'));
+
+      replayBtn.addEventListener('click', () => {
+        switchStage('intro');
+      });
+
+      shareBtn.addEventListener('click', () => {
+        const shareText = "I'm sorry, Usashi 💙 You are the brightest star in my sky ✨";
+        const tempInput = document.createElement('textarea');
+        tempInput.value = shareText;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('Sweet note for Usashi copied 💙');
+        } catch (err) {
+          showToast('Made with love for Usashi 💙');
+        }
+        document.body.removeChild(tempInput);
+      });
+    })();
+  </script>
+</body>
+</html>
